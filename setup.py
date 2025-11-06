@@ -6,6 +6,7 @@ import sys
 import textwrap
 
 from setuptools import Command, Extension, setup
+from setuptools.command.build import build
 
 
 def define_extensions(use_openmp):
@@ -147,6 +148,10 @@ class Clean(Command):
         subprocess.call(["rm", os.path.join(pth, "lightfm", "_lightfm_fast.so")])
 
 
+class CythonizeBuild(build):
+    sub_commands = [('cythonize', None)] + build.sub_commands
+
+
 def read_version():
     mod = {}
     path = os.path.join(
@@ -175,9 +180,9 @@ setup(
     download_url="https://github.com/lyst/lightfm/tarball/{}".format(read_version()),
     packages=["lightfm", "lightfm.datasets"],
     package_data={"": ["*.c"]},
-    install_requires=["numpy", "scipy>=0.17.0", "requests", "scikit-learn"],
+    install_requires=["numpy", "scipy>=0.17.0", "requests", "scikit-learn", "cython>=3"],
     tests_require=["pytest", "requests", "scikit-learn"],
-    cmdclass={"cythonize": Cythonize, "clean": Clean},
+    cmdclass={"build": CythonizeBuild, "cythonize": Cythonize, "clean": Clean},
     author="Lyst Ltd (Maciej Kula)",
     author_email="data@ly.st",
     license="MIT",
