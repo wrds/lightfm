@@ -15,14 +15,41 @@ LightFM is a Python implementation of a number of popular recommendation algorit
 
 It also makes it possible to incorporate both item and user metadata into the traditional matrix factorization algorithms. It represents each user and item as the sum of the latent representations of their features, thus allowing recommendations to generalise to new items (via item features) and to new users (via user features).
 
+This is WRDS' fork of the [abandoned(?) upstream project on GitHub](https://github.com/lyst/lightfm). The only difference should be that it works on newer Python versions. There is also [this fork](https://github.com/daviddavo/lightfm) but _surely_ we're not stupid enough to compile and run 50,000 lines of inscrutable C code from some rando on GitHub, right?
+
 For more details, see the [Documentation](http://lyst.github.io/lightfm/docs/home.html).
 
 Need help? Contact me via [email](mailto:lightfm@zoho.com), [Twitter](https://twitter.com/Maciej_Kula), or [Gitter](https://gitter.im/lightfm-rec/Lobby).
 
+## Preparation
+Create a venv using the version of Python you want to build against.
+```
+python3 -m venv /tmp/some_venv
+. /tmp/some_venv/bin/activate
+```
+
+Download and install `Cython` and `setuptools`. Might as well update pip while you're at it. Note that this project _used_ to suggest the package be installed with `pip install --no-use-pep517`, but that option has since been deprecated and removed, breaking things further. Anyway:
+```
+pip install --upgrade pip cython setuptools
+```
+
+Clone this repo.
+```
+git clone https://wrds-git.wharton.upenn.edu/seidelma/lightfm.git
+cd lightfm
+```
+
+Generate the C code with Cython:
+```
+python3 setup.py cythonize
+```
+
+Now you'll have a couple of new C files (`lightfm/_lightfm_fast_openmp.c` and `lightfm/_lightfm_fast_no_openmp.c`) generated from a template (`lightfm/_lightfm_fast.pyx.template`). You can now publish them back into this repo and feed the repo to `pip` to install the package (this will require Cython in the Django venv, possibly undesirable), or leave them out to avoid polluting the repo with build artifacts.
+
 ## Installation
 Install from `pip`:
 ```
-pip install lightfm
+pip install git@wrds-git.wharton.upenn.edu:seidelma/lightfm.git
 ```
 or Conda:
 ```
