@@ -1,0 +1,32 @@
+[build-system]
+requires = [
+  "setuptools>=69",
+  "wheel",
+  "Cython>=0.29.36",
+  "numpy>=1.24,<2",
+  "scipy>=1.10,<1.11"
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lightfm"
+version = "1.17.0+wrds"
+description = "LightFM fork with Python 3.14 support"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "WRDS", email = "wrds-support@wharton.upenn.edu" }]
+license = { text = "MIT" }
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = []
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+exclude = ["tests*", "docs*"]

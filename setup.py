@@ -6,8 +6,15 @@ import sys
 import textwrap
 
 from setuptools import Command, Extension, setup
-from setuptools.command.build import build
 
+"""
+LightFM setup script.
+
+Patched: removed deprecated import of `setuptools.command.build` (no longer
+present in modern setuptools). We use `build_py` purely to keep any prior
+hook structure; subclass kept for future extension (e.g. optional Cython steps).
+"""
+from setuptools.command.build_py import build_py as build
 
 def define_extensions(use_openmp):
     compile_args = []
@@ -182,7 +189,7 @@ setup(
     package_data={"": ["*.c"]},
     install_requires=["numpy", "scipy>=0.17.0", "requests", "scikit-learn", "cython>=3"],
     tests_require=["pytest", "requests", "scikit-learn"],
-    cmdclass={"build": CythonizeBuild, "cythonize": Cythonize, "clean": Clean},
+    cmdclass={"build_py": CythonizeBuild, "cythonize": Cythonize, "clean": Clean},
     author="Lyst Ltd (Maciej Kula)",
     author_email="data@ly.st",
     license="MIT",
